@@ -1,0 +1,13 @@
+title: Atotask Docs
+description: Product documentation for Atotask software, offered as SaaS or on-premise.
+url: https://docs.atotask.com
+permalink: pretty
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  syntax_highlighter: rouge
+defaults:
+  - scope: {path: ""}
+    values: {layout: doc}
+exclude: [README.md]

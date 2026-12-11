@@ -1,0 +1,26 @@
+- title: Start here
+  pages:
+    - {title: Overview, url: /}
+    - {title: Getting started, url: /start/}
+- title: Where Is My Resource
+  pages:
+    - {title: What it does, url: /wimr/}
+    - {title: Key ideas, url: /wimr/concepts/}
+    - {title: Reading the timeline, url: /wimr/timeline/}
+    - {title: Planning a cycle, url: /wimr/planning/}
+    - {title: Users and sign-in, url: /wimr/users/}
+    - {title: Integrations, url: /wimr/integrations/}
+    - {title: API, url: /wimr/api/}
+    - {title: Install on your servers, url: /wimr/install/}
+- title: Atotask Flow
+  pages:
+    - {title: What it does, url: /flow/}
+    - {title: Key ideas, url: /flow/concepts/}
+    - {title: Your first workflow, url: /flow/first-workflow/}
+    - {title: Node reference, url: /flow/nodes/}
+    - {title: API, url: /flow/api/}
+    - {title: Install on your servers, url: /flow/install/}
+- title: Free tools
+  pages:
+    - {title: Toolbox, url: /toolbox/}
+    - {title: OpenMacCleaner, url: /openmaccleaner/}

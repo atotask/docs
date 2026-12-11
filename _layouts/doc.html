@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% if page.url == "/" %}<title>{{ site.title }}</title>{% else %}<title>{{ page.title }} | {{ site.title }}</title>{% endif %}
+<meta name="description" content="{{ page.description | default: site.description }}">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/brand/atotask-icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/brand/atotask-icon-180.png">
+<meta property="og:title" content="{% if page.url == '/' %}{{ site.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}">
+<meta property="og:description" content="{{ page.description | default: site.description }}">
+<meta property="og:image" content="{{ site.url }}/assets/brand/atotask-og-1200x630.png">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/docs.css">
+</head>
+<body>
+<a class="skip" href="#doc">Skip to content</a>
+<nav class="top"><div class="bar">
+  <a class="brand" href="/" aria-label="Atotask Docs home"><svg viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="square"><circle cx="13" cy="12" r="3.4" stroke-width="3"/><path d="M17.9 12H36" stroke-width="3"/><path d="M35.2 13.8L16.4 55.1" stroke-width="3" stroke-linecap="butt"/><path d="M17 47.4L16 56L22.6 50.6" stroke-width="3" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10"/><path stroke="none" fill="currentColor" d="M31 10.5 H40 L55.5 56 H46.5 Z"/></g></svg>atotask<span>docs</span></a>
+  <a class="l" href="https://atotask.com/">atotask.com</a>
+  <a class="btn" href="mailto:hello@atotask.com?subject=Early%20access">Get early access</a>
+</div></nav>
+
+<div class="shell">
+<details class="side" id="side">
+  <summary>Contents</summary>
+  {% for s in site.data.nav %}<p class="grp">{{ s.title }}</p>
+  <ul>{% for p in s.pages %}<li><a href="{{ p.url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title }}</a></li>{% endfor %}</ul>
+  {% endfor %}
+</details>
+
+<main id="doc" class="doc">
+  {% assign flat = "" | split: "" %}{% assign sec = nil %}
+  {% for s in site.data.nav %}{% for p in s.pages %}{% assign flat = flat | push: p %}{% if p.url == page.url %}{% assign sec = s.title %}{% endif %}{% endfor %}{% endfor %}
+  {% if sec and page.url != "/" %}<p class="crumb">{{ sec }}</p>{% endif %}
+  {% if page.url != "/" %}<h1>{{ page.title }}</h1>{% if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}{% endif %}
+  <div class="prose">
+{{ content }}
+  </div>
+
+  {% assign i = nil %}{% for p in flat %}{% if p.url == page.url %}{% assign i = forloop.index0 %}{% endif %}{% endfor %}
+  {% if i != nil %}{% assign pi = i | minus: 1 %}{% assign ni = i | plus: 1 %}
+  <div class="pager">
+    {% if pi >= 0 %}{% assign pp = flat[pi] %}<a class="prev" href="{{ pp.url }}"><small>Previous</small>{{ pp.title }}</a>{% else %}<span></span>{% endif %}
+    {% assign np = flat[ni] %}{% if np %}<a class="next" href="{{ np.url }}"><small>Next</small>{{ np.title }}</a>{% endif %}
+  </div>
+  {% endif %}
+
+  <footer>
+    <span>© <span id="yr">2026</span> Atotask Technologies Pvt Ltd</span>
+    <span class="fl"><a href="https://github.com/atotask/docs/edit/main/{{ page.path }}">Edit this page</a><a href="mailto:hello@atotask.com">hello@atotask.com</a></span>
+  </footer>
+</main>
+</div>
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+{const d=document.getElementById('side'),m=matchMedia('(min-width:900px)');const s=()=>{d.open=m.matches};s();m.addEventListener('change',s);}
+</script>
+</body>
+</html>
